@@ -1,0 +1,30 @@
+{
+  "name": "cyberresilience-assessor",
+  "private": true,
+  "version": "1.0.0",
+  "description": "NIST CSF 2.0 Cybersecurity Maturity Assessment Tool with Financial Resilience Analysis",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "seed:generate": "node scripts/generateSeed.js",
+    "deploy": "netlify deploy --prod"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "recharts": "^2.12.7",
+    "jspdf": "^2.5.1",
+    "jspdf-autotable": "^3.8.2",
+    "lucide-react": "^0.383.0",
+    "@supabase/supabase-js": "^2.45.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.2.1",
+    "vite": "^5.2.0",
+    "vitest": "^2.1.9",
+    "@electric-sql/pglite": "^0.2.17"
+  }
+}

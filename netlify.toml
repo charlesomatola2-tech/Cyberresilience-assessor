@@ -1,0 +1,9 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# No SPA catch-all rewrite: the app has no client-side routes, and a "/*" rule would hide /api/briefing

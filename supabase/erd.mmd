@@ -1,0 +1,76 @@
+erDiagram
+    AUTH_USERS ||--o{ ASSESSMENTS : "owns"
+    SECTORS ||--o{ ASSESSMENTS : "classifies"
+    SECTORS ||--o{ CASE_STUDIES : "classifies"
+    ASSESSMENTS ||--o{ ASSESSMENT_RISKS : "ranked risks"
+    ASSESSMENTS ||--o{ ASSESSMENT_READINESS : "readiness per regulation"
+    ASSESSMENTS ||--o{ ASSESSMENT_SIMULATIONS : "what-if scenarios"
+
+    AUTH_USERS {
+        uuid id PK
+        text email
+    }
+    ASSESSMENTS {
+        uuid id PK
+        timestamptz created_at
+        uuid user_id FK
+        text org_name
+        text sector FK
+        text size
+        jsonb answers
+        smallint total_score
+        text overall_tier "new"
+        text model_version "new"
+        jsonb risk_summary "new"
+        jsonb readiness_summary "new"
+    }
+    SECTORS {
+        text id PK "new table"
+        text dbir_industry
+        numeric ibm_breach_cost_usd_m
+        text source
+    }
+    ASSESSMENT_RISKS {
+        bigint id PK "new table"
+        uuid assessment_id FK
+        smallint rank "1-24"
+        text question_id
+        text csf_category
+        text priority_label "High, Medium, Low"
+        smallint priority_score "1-27"
+        smallint gap_severity "1-3"
+        smallint sector_weight "1-3"
+        smallint asset_criticality "1-3"
+        text asset_id
+    }
+    ASSESSMENT_READINESS {
+        bigint id PK "new table"
+        uuid assessment_id FK
+        text regulation_id
+        smallint readiness_pct "0-90, never 100"
+        text rating "red, amber, green"
+        smallint priority
+        smallint gap_count
+        smallint critical_gap_count
+    }
+    ASSESSMENT_SIMULATIONS {
+        bigint id PK "new table"
+        uuid assessment_id FK
+        timestamptz created_at
+        text model_version
+        jsonb inputs
+        jsonb results
+    }
+    CASE_STUDIES {
+        text id PK "new table"
+        text org_name
+        text sector FK
+        smallint breach_year
+        text breach_cost_label
+        smallint gv_tier "to rc_tier, 1-4"
+        smallint total_score "generated"
+        text overall_tier
+        jsonb answers
+        jsonb risk_summary
+        jsonb readiness_summary
+    }
